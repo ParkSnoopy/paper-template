@@ -23,6 +23,8 @@ Edit metadata near the top of `main.tex`:
 \stuid{学号}
 ```
 
+The subtitle, author, affiliation, and student ID are optional: use an explicit empty value such as `\papersubtitle{}` or `\aauthor{}` when unavailable. Empty rows and their extra spacing are omitted. The affiliation line inserts its separating comma only when both affiliation and student ID are present, and omits its parentheses when both are empty. Do not invent missing metadata.
+
 Use numbered `\section{...}` commands for the suggested maximum of three body sections. Use `\section*{引言}` and `\section*{结语}` for unnumbered opening and closing sections.
 
 All source citations belong in real `\footnote{...}` commands. Circled footnote numbers restart on each page. Do not replace notes with parenthetical plain text or a separate bibliography unless course requirements change.
@@ -66,7 +68,7 @@ latexmk -c
 
 - A4 paper.
 - Margins: 2.5 cm top/bottom, 1.75 cm left/right.
-- Body: five-size (10.5 bp), SimSun Chinese, Times New Roman Western text, 15.6 bp baseline, two-character first-line indent.
+- Body: five-size (10.5 bp), SimSun Chinese, Times New Roman Western text, 15.6 bp baseline, two-character first-line indent, including immediately after numbered and unnumbered section headings.
 - Title: centered 16 bp bold SimHei.
 - Subtitle and headings: centered 14 bp bold SimHei.
 - Author: centered KaiTi; affiliation/student ID: centered SimSun (source used FangSong).

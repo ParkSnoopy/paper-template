@@ -16,6 +16,7 @@ Neither template is an official institution-published LaTeX package.
 - `main.tex` is each template's user-facing entry point.
 - `main.cls` owns reusable layout and typography.
 - `latexmkrc` configures XeLaTeX builds.
+- Documents outside the template directory keep the class name `main` and supply the template directory through `TEXINPUTS`, preserving standard TeX package lookup.
 - Fonts are loaded by installed system name and are not bundled.
 - Generated `main.pdf` files and LaTeX intermediates stay untracked.
 - Keep user examples neutral. When a template is reconstructed from supplied source documents, extract all rules into the template class and README, then remove the source artifacts.
@@ -31,6 +32,7 @@ Intentional adaptations:
 - Headings are flush left.
 - Undergraduate page geometry is balanced.
 - Sections use `一、`; lower levels use decimal numbering (`1.1`, `1.1.1`, `1.1.1.1`).
+- Superscript numeric citations link both brackets as well as reference numbers. Sorted/compressed groups retain separate numeric targets; their opening and closing brackets target the first and last sorted references. Page notes and mode-specific appendix prefixes retain their formatting.
 
 Additional files:
 
@@ -47,10 +49,10 @@ Content counting includes Chinese Han characters, ASCII English letters, and Uni
 
 Formatting was reconstructed from the course format requirements and a verified submitted paper; source artifacts were removed after extraction. Extracted rules:
 
-1. Body: five-size font (10.5 bp), SimSun Chinese, Times New Roman Western, 1.5 line spacing, two-character first-line indent.
+1. Body: five-size font (10.5 bp), SimSun Chinese, Times New Roman Western, 1.5 line spacing, two-character first-line indent, including after numbered and unnumbered section headings.
 2. Citations: footnotes only, no end-of-paper bibliography; seven source-type patterns (Chinese monograph, translation, thesis, journal, collected journal, foreign monograph, foreign journal) are documented with examples in the template README.
 3. Structure: for ~3,000-character papers, at most three numbered body sections excluding 引言 and 结语.
-4. Title block: centered SimHei title (16 bp) and subtitle (14 bp), KaiTi author name, affiliation and student ID in a serif fallback, all on the first body page (no separate cover).
+4. Title block: centered SimHei title (16 bp) and subtitle (14 bp), KaiTi author name, affiliation and student ID in a serif fallback, all on the first body page (no separate cover). Explicitly empty optional metadata omits its row and extra spacing; affiliation punctuation appears only around supplied fields.
 5. Page geometry: A4, 2.5 cm top/bottom, 1.75 cm left/right margins; centered course-title header with rule; centered Arabic page-number footer.
 6. Headings: centered 14 bp bold SimHei; numbered sections render as `一、`, `二、`, `三、`.
 7. Footnotes: 9 bp text, 25%-width separator rule, circled numbers (①②③…) restarting each page.
@@ -60,9 +62,10 @@ When evidence differs, explicit course-format instructions win. The exported sub
 Reconstructed invariants:
 
 - A4, 2.5 cm top/bottom and 1.75 cm left/right margins.
-- Body is 10.5 bp SimSun/Times New Roman with a 15.6 bp baseline and two-character first-line indent.
+- Body is 10.5 bp SimSun/Times New Roman with a 15.6 bp baseline and two-character first-line indent, including the first paragraph after either kind of section heading.
 - Title is centered 16 bp bold SimHei; subtitle and headings are centered 14 bp bold SimHei.
 - Author uses KaiTi. Affiliation uses SimSun as a portable fallback for the source PDF's FangSong.
+- Subtitle, author, affiliation, and student ID accept explicit empty values without blank rows, empty parentheses, or dangling commas.
 - Header contains centered course title and a rule. Footer contains centered Arabic page number.
 - Numbered sections render as `一、`, `二、`, `三、`; introduction and conclusion use unnumbered sections.
 - Citations use real footnotes. Circled footnote numbers restart each page; no separate bibliography is generated.
@@ -77,6 +80,8 @@ cd templates/zhuangzizhexue && latexmk main.tex
 ```
 
 A clean build must resolve local classes, inputs, and assets without depending on extracted temporary directories. Font prerequisites must be installed by system name.
+
+Compiled-PDF regression fixtures and checks live in `tests/`; the commands in `tests/README.md` exercise out-of-directory class lookup, real citation destinations, optional metadata, paragraph indentation, and per-page footnote numbering.
 
 ## Editing boundaries
 

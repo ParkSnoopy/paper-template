@@ -1384,19 +1384,36 @@ topsep=\parskip
 \bibliographystyle{dlmuthesis-bachelor} %参考文献样式文件
 \renewcommand{\bibfont}{\zihao{5}} % 参考文献条目字号要求
 
+% 括号、附录前缀链接到相应条目，保留 natbib 对各编号的独立链接。
+\ExplSyntaxOn
+\cs_new_protected:Npn \dlmuthesis@citelink #1#2
+  {
+    \hyper@natlinkstart
+      { \clist_item:Nn \NAT@cite@list {#1} \@extra@b@citeb }
+      #2
+    \hyper@natlinkend
+  }
+\ExplSyntaxOff
+\newcommand{\dlmuthesis@supcite}[1]{%
+  \begingroup
+    \let\dlmuthesis@cite@open\NAT@@open
+    \let\dlmuthesis@cite@close\NAT@@close
+    \def\NAT@@open{\dlmuthesis@citelink{1}{\dlmuthesis@cite@open}}%
+    \def\NAT@@close{\dlmuthesis@citelink{-1}{\dlmuthesis@cite@close}}%
+    \nobreak\textsuperscript{#1}%
+  \endgroup
+}
 %% 上标形式的引用（可选参数：页码）
-\NewDocumentCommand{\upcite}{O{} m}{\textsuperscript{\cite{#2}#1}}
+\NewDocumentCommand{\upcite}{O{} m}{\dlmuthesis@supcite{\cite{#2}#1}}
 %% 附录中的文献引用格式
 \if@dlmuthesis@MAlaw %【硕士-法学/法律】
-  \newcommand{\apdxcite}[1]{\citep[\chinese{section},~\hspace{-3bp}][]{#1}} %适用于“章节编号+文献序号”的格式. 下同
-  \newcommand{\upapdxcite}[1]{\textsuperscript{\apdxcite{#1}}} %动机与\upcite命令的类似. 下同
+  \newcommand{\apdxcite}[1]{\citep[\dlmuthesis@citelink{1}{\chinese{section},}~\hspace{-3bp}][]{#1}} %适用于“章节编号+文献序号”的格式. 下同
 \else\if@dlmuthesis@DOClaw %【博士-法学/法律】
-  \newcommand{\apdxcite}[1]{\citep[\chinese{section},~\hspace{-3bp}][]{#1}}
-  \newcommand{\upapdxcite}[1]{\textsuperscript{\apdxcite{#1}}}
+  \newcommand{\apdxcite}[1]{\citep[\dlmuthesis@citelink{1}{\chinese{section},}~\hspace{-3bp}][]{#1}}
 \else %【硕士、博士】
-  \newcommand{\apdxcite}[1]{\citep[\thesection\hspace{-3bp}][]{#1}}
-  \newcommand{\upapdxcite}[1]{\textsuperscript{\apdxcite{#1}}}
+  \newcommand{\apdxcite}[1]{\citep[\dlmuthesis@citelink{1}{\thesection}\hspace{-3bp}][]{#1}}
 \fi\fi
+\newcommand{\upapdxcite}[1]{\dlmuthesis@supcite{\apdxcite{#1}}}
 
 %% ---------- 特殊参考文献规范 ---------- %
 \if@dlmuthesis@MAlaw %【硕士-法学/法律】

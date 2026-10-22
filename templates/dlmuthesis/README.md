@@ -18,12 +18,20 @@ A self-contained, unofficial XeLaTeX template for an undergraduate humanities co
 ## Customize
 
 1. Replace the metadata values near the top of `main.tex`.
-   The example title scopes its English text with `{\rmfamily ...}` so it uses the bundled Times New Roman font while the surrounding Chinese title keeps the configured CJK title font.
+   The example title scopes its English text with `{\rmfamily ...}` so it uses the installed Times New Roman font while the surrounding Chinese title keeps the configured CJK title font.
 2. Replace the Chinese abstract and keywords in `abstract.tex`.
 3. Replace the Lorem Ipsum paragraphs and example section titles in `main.tex`.
 4. Replace the sample entries in `references.tex` and update the corresponding citation keys.
 5. Replace or remove the demonstrations in `appendices.tex` as needed.
 6. Keep `\documentclass[BAhumanities,customization]{main}` unless you intentionally change the document mode or font setup.
+
+### Citation links
+
+Use `\upcite{key}` for a superscript numeric citation. The complete `[n]` marker is clickable, including both brackets. `\upcite[12]{key}` retains its optional page note, and `\upapdxcite{key}` retains the selected mode's appendix-section prefix.
+
+Multiple keys keep `natbib` sorting, compression, and separate links for each displayed reference number. The opening bracket links to the first sorted reference; the closing bracket links to the last. Ordinary inline `\cite` formatting is unchanged.
+
+For a reference with a verified DOI, prefer one `https://doi.org/...` resolver link rather than repeating an equivalent publisher URL. Keep the required source-type and access information; do not invent DOI identifiers for entries without one.
 
 ## Build
 

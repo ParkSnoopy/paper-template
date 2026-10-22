@@ -1,0 +1,35 @@
+% !TeX program = xelatex
+\documentclass[BAhumanities,customization]{main}
+
+\begin{document}
+% Initialize the body hook that the bibliography later removes.
+\pesudohookOFpremainbody[]
+\pagestyle{empty}
+SINGLE \upcite{alpha}
+
+REPEATED \upcite{alpha}
+
+PAGED \upcite[12]{beta}
+
+\setcounter{section}{1}
+APPENDIX \upapdxcite{alpha}
+
+UNSORTED \upcite{gamma, alpha}
+
+COMPRESSED \upcite{gamma,beta,alpha}
+
+DOUBLE \upcite{wide}
+
+ORDINARY \cite{beta}
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{alpha} Example Author. First example reference.
+\newpage
+\bibitem{beta} Example Author. Second example reference.
+\newpage
+\bibitem{gamma} Example Author. Third example reference.
+\newpage
+\bibitem[12]{wide} Example Author. Double-digit example reference.
+\end{thebibliography}
+\end{document}

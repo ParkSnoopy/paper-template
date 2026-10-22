@@ -16,6 +16,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{perpage}
 \RequirePackage{xparse}
+\RequirePackage{etoolbox}
 \RequirePackage{xurl}
 \RequirePackage[hidelinks,unicode]{hyperref}
 
@@ -105,7 +106,8 @@
     number = \chinese{section},
     aftername = {},
     beforeskip = 15.6bp,
-    afterskip = 15.6bp
+    afterskip = 15.6bp,
+    afterindent = true
   }
 }
 \setcounter{secnumdepth}{1}
@@ -115,13 +117,21 @@
   \thispagestyle{fancy}%
   \begin{center}
     {\coursepaperhei\bfseries\fontsize{16bp}{24bp}\selectfont\coursepapermain\par}
-    \vspace{25.6bp}%
-    {\coursepaperhei\bfseries\fontsize{14bp}{21bp}\selectfont\coursepapersubtitle\par}
-    \vspace{50.2bp}%
-    {\paperauthorfont\fontsize{10.5bp}{15.6bp}\selectfont\coursepaperauthor\par}
-    \vspace{7.8bp}%
-    {\paperaffiliationfont\fontsize{10.5bp}{15.6bp}\selectfont
-      （\coursepaperfaculty，\coursepaperstudentid）\par}
+    \ifdefempty{\coursepapersubtitle}{}{%
+      \vspace{25.6bp}%
+      {\coursepaperhei\bfseries\fontsize{14bp}{21bp}\selectfont\coursepapersubtitle\par}%
+    }%
+    \ifdefempty{\coursepaperauthor}{}{%
+      \vspace{50.2bp}%
+      {\paperauthorfont\fontsize{10.5bp}{15.6bp}\selectfont\coursepaperauthor\par}%
+    }%
+    \ifboolexpr{test {\ifdefempty{\coursepaperfaculty}} and test {\ifdefempty{\coursepaperstudentid}}}{}{%
+      \vspace{7.8bp}%
+      {\paperaffiliationfont\fontsize{10.5bp}{15.6bp}\selectfont
+        （\coursepaperfaculty
+        \ifdefempty{\coursepaperfaculty}{}{\ifdefempty{\coursepaperstudentid}{}{，}}%
+        \coursepaperstudentid）\par}%
+    }%
   \end{center}
   \vspace{31.2bp}%
 }

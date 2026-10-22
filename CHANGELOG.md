@@ -4,6 +4,7 @@
 
 ### Add
 
+- Add public compiled-PDF regression fixtures and dependency-free checks for citation hit areas, sorted link targets, optional metadata, heading indentation, and per-page footnotes.
 - Add `templates/zhuangzizhexue` as a reusable, unofficial XeLaTeX course-paper template reconstructed from course format requirements and a verified submission.
 - Add source-grounded A4 geometry, title metadata, centered SimHei headings, installed-font checks, repeated course header, page footer, and per-page circled footnotes.
 - Add neutral examples for the required footnote-only citation workflow and document all seven supplied citation orders.
@@ -23,6 +24,7 @@
 
 ### Update
 
+- Document out-of-directory class lookup with `TEXINPUTS`, optional title metadata, and verified DOI resolver links without duplicate publication URLs.
 - Reframe repository context and build instructions around multiple templates under `templates/`.
 - Prefer explicit course-format requirements over inconsistent submission rendering, including mandatory two-character first-line indentation.
 - Remove day-level dates from project history and class metadata while retaining exact dates required for dependency-version checks.
@@ -36,5 +38,8 @@
 
 ### Fix
 
+- Make both brackets of superscript numeric citations clickable while retaining `natbib` grouping and per-reference targets, including appendix citations.
+- Omit empty optional philosophy-template title rows and dangling affiliation punctuation.
+- Enforce the philosophy template's two-character indent immediately after numbered and unnumbered section headings.
 - Align class, bibliography, and logo imports with the repository filenames.
 - Verify the class against the origin bundle while preserving intentional heading, geometry, and cover-field adaptations.
