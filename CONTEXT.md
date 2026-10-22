@@ -16,7 +16,7 @@ Neither template is an official institution-published LaTeX package.
 - `main.tex` is each template's user-facing entry point.
 - `main.cls` owns reusable layout and typography.
 - `latexmkrc` configures XeLaTeX builds.
-- Documents outside the template directory keep the class name `main` and supply the template directory through `TEXINPUTS`, preserving standard TeX package lookup.
+- Documents outside the template directory keep the class name `main` and build from the template directory with `latexmk -cd-`; assert the local class exists and resolve relative inputs and assets from that working directory.
 - Fonts are loaded by installed system name and are not bundled.
 - Generated `main.pdf` files and LaTeX intermediates stay untracked.
 - Keep user examples neutral. When a template is reconstructed from supplied source documents, extract all rules into the template class and README, then remove the source artifacts.

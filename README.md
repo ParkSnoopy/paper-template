@@ -22,15 +22,15 @@ Output: `main.pdf` in the same directory.
 
 ### Source files outside the template directory
 
-Keep `\documentclass{main}` (and the selected template's class options) even when the document lives elsewhere. Add the template directory to `TEXINPUTS` rather than putting a filesystem path in the class name. For example, in a POSIX shell from the repository root:
+Keep `\documentclass{main}` and the selected template's class options even when the document lives elsewhere.  
+Run from the template directory and retain that working directory with `-cd-`:  
 
 ```sh
-template_dir="$PWD/templates/zhuangzizhexue"
-TEXINPUTS="$template_dir:${TEXINPUTS-}:" \
-  latexmk -cd -r "$template_dir/latexmkrc" path/to/paper.tex
+test -f main.cls &&
+latexmk -cd- path/to/paper.tex
 ```
 
-The absolute template path survives `latexmk -cd`. Preserve the trailing empty search-path entry so standard TeX packages remain discoverable; use your platform's path separator when adapting this command to other shells.
+Resolve relative document inputs and asset paths from that working directory.  
 
 ## Fonts
 

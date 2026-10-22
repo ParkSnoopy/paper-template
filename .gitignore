@@ -31,6 +31,9 @@
 
 # Generated directories
 _minted-*
+/tests/output/
+.pytest_cache/
+__pycache__/
 
 # Reproducible document output
 **/*.pdf

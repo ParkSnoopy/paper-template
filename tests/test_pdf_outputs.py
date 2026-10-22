@@ -3,7 +3,6 @@
 Build the public fixtures as described in tests/README.md before running.
 """
 
-import os
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -19,19 +18,13 @@ def linked_characters(element, href=None):
 
 
 class PdfOutputTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        directory = os.environ.get("PKU_TEMPLATE_CHECK_DIR")
-        if not directory:
-            raise unittest.SkipTest("Build PDF fixtures; see tests/README.md")
-        cls.output = Path(directory)
+    output = Path(__file__).resolve().parent / "output"
 
 
 class CitationLinksTests(PdfOutputTests):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass()
-        cls.document = ET.parse(cls.output / "citations/citations.xml").getroot()
+        cls.document = ET.parse(cls.output / "dlmuthesis/citations.xml").getroot()
         cls.page = cls.document.findall("page")[0]
         cls.rows = {}
         current = None
@@ -98,8 +91,7 @@ class CitationLinksTests(PdfOutputTests):
 class MetadataLayoutTests(PdfOutputTests):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass()
-        cls.document = ET.parse(cls.output / "metadata/metadata.xml").getroot()
+        cls.document = ET.parse(cls.output / "zhuangzizhexue/metadata.xml").getroot()
         cls.pages = cls.document.findall("page")
 
     def test_empty_and_partial_metadata_omit_unused_punctuation(self):
