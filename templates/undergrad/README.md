@@ -47,12 +47,12 @@ Use `\upcite{key}` (or `\upcite[12]{key}` with a page note) for superscript nume
 
 ## Fonts
 
-The class enforces installed proprietary system fonts and halts with a class error if any required family is missing:
+The class enforces installed system fonts and halts with a class error if a required family is missing:
 
 - **Times New Roman**
 - **SimSun** (宋体)
 - **SimHei** (黑体)
-- **FangSong** (仿宋, or `STFangsong` on macOS)
+- **FangSong** (仿宋; falls back to `STFangsong`, then `FandolFang-Regular.otf`)
 
 ## Build
 

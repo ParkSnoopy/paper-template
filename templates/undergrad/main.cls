@@ -38,8 +38,22 @@
 }
 
 % Supplied fonts are proprietary system fonts and are intentionally not bundled.
+\newif\ifundergrad@tnrsingle
 \IfFontExistsTF{Times New Roman}{
-  \setmainfont{Times New Roman}
+  \begingroup
+    \font\undergrad@tnrreg="Times New Roman" at 10pt
+    \font\undergrad@tnrital="Times New Roman/I" at 10pt
+    \edef\undergrad@regname{\fontname\undergrad@tnrreg}%
+    \edef\undergrad@italname{\fontname\undergrad@tnrital}%
+    \ifx\undergrad@regname\undergrad@italname
+      \aftergroup\undergrad@tnrsingletrue
+    \fi
+  \endgroup
+  \ifundergrad@tnrsingle
+    \setmainfont{Times New Roman}[AutoFakeBold=2,AutoFakeSlant=0.2]
+  \else
+    \setmainfont{Times New Roman}
+  \fi
 }{
   \ClassError{main}{Times New Roman is not installed}{Install Times New Roman before compiling.}
 }
@@ -63,7 +77,11 @@
   \IfFontExistsTF{STFangsong}{
     \newCJKfontfamily\undergradfangsong{STFangsong}[AutoFakeBold=3]
   }{
-    \ClassError{main}{FangSong is not installed}{Install FangSong before compiling.}
+    \IfFontExistsTF{FandolFang-Regular.otf}{
+      \newCJKfontfamily\undergradfangsong{FandolFang-Regular.otf}[AutoFakeBold=3]
+    }{
+      \ClassError{main}{FangSong is not installed}{Install FangSong or TeX Live Fandol fonts before compiling.}
+    }
   }
 }
 

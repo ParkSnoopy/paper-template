@@ -42,7 +42,7 @@ Resolve relative document inputs and asset paths from that working directory.
 > - **SimSun** (宋体) — for Chinese body text
 > - **SimHei** (黑体) — for Chinese headings and bold
 > - **KaiTi** (楷体) — for the author name on the `dlmuthesis` / `zhuangzizhexue` cover
-> - **FangSong** (仿宋 / `STFangsong`) — for metadata values on the `undergrad` cover
+> - **FangSong** (仿宋 / `STFangsong`, with `FandolFang-Regular.otf` fallback in `undergrad`) — for metadata values on the `undergrad` cover
 >
 > These are proprietary system fonts (Microsoft / ZYEC). They are not redistributable, so they are excluded from this repository. The class loads them by font name; install them via your OS package manager or place them in your system's font directory.
 

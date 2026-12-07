@@ -51,7 +51,7 @@ Content counting includes Chinese Han characters, ASCII English letters, and Uni
 Formatting was extracted from a supplied Word reference template; source artifacts were removed after extraction. Extracted rules and normalizations:
 
 1. Geometry: A4, `2.5 cm` top/bottom/left (`2.0 cm` margin + `0.5 cm` binding gutter), `2.0 cm` right, `1.0 cm` normalized header separation (from `0.98 cm`), `0.75 cm` footskip; the advisor review form uses `3.0 cm` top, `2.5 cm` bottom, `2.6 cm` left/right.
-2. Fonts: strict installed-font checks for `Times New Roman`, `SimSun`, `SimHei`, and `FangSong` (`STFangsong` fallback name on macOS).
+2. Fonts: strict installed-font checks for `Times New Roman`, `SimSun`, `SimHei`, and `FangSong` (`STFangsong` on macOS, falling back to TeX Live's `FandolFang-Regular.otf`).
 3. Headers and footers: `empty` on cover, review form, and declarations; uppercase Roman (`9 bp` Times New Roman) without header in frontmatter; centered thesis title (`9 bp` SimSun with `0.5 bp` rule) and `第X页` (`10.5 bp` SimHei) on every body/backmatter page through acknowledgments, fixing broken `titlePg` inheritance.
 4. Body and abstracts: `12 bp` (小四) SimSun + Times New Roman, `20 bp` baseline, `2em` first-line indent (normalizing the source Chinese abstract's `1.77ch` indent), justified. `摘要` and `ABSTRACT` titles use centered `16 bp` bold SimHei.
 5. Headings and TOC: `目　录` (`18 bp` bold SimHei) with 3 levels at `11 bp` and dotted leaders (`0 / 11 bp / 22 bp` indents); chapters (`第X章`, `16 bp` SimHei centered, new page), sections (`2.1`, `16 bp` SimSun + TNR flush-left), subsections (`2.1.1`, `14 bp` SimSun + TNR, `2em` indent), subsubsections (`2.1.1.1`, `12 bp` SimSun + TNR, `2em` indent); appendices use `附录 A` and `附录A.1：`.
