@@ -125,5 +125,71 @@ class MetadataLayoutTests(PdfOutputTests):
                 self.assertNotIn("②", text)
 
 
+class UndergradLayoutTests(PdfOutputTests):
+    @classmethod
+    def setUpClass(cls):
+        cls.document = ET.parse(cls.output / "undergrad/undergrad.xml").getroot()
+        cls.pages = cls.document.findall("page")
+        cls.page_texts = [
+            "".join("".join(node.itertext()) for node in page.findall("text"))
+            for page in cls.pages
+        ]
+
+    def test_cover_uses_neutral_university_placeholder(self):
+        full_text = "".join(self.page_texts)
+        self.assertIn("示例大学", self.page_texts[0])
+        self.assertIn("本科生毕业论文", self.page_texts[0])
+        self.assertNotIn("XX大学", full_text)
+
+    def test_frontmatter_uses_roman_page_numbers(self):
+        front_pages = self.page_texts[2:5]
+        self.assertEqual(len(front_pages), 3)
+        for expected_heading, numeral, text in zip(["摘要", "ABSTRACT", "目录"], ["I", "II", "III"], front_pages, strict=True):
+            with self.subTest(numeral=numeral):
+                self.assertIn(expected_heading, text.replace(" ", ""))
+                self.assertIn(numeral, text)
+                self.assertNotIn(f"第{numeral}页", text)
+
+    def test_body_pages_retain_header_and_arabic_footer(self):
+        body_pages = [
+            page
+            for page, text in zip(self.pages, self.page_texts, strict=True)
+            if "第1页" in text or "第2页" in text
+        ]
+        self.assertEqual(len(body_pages), 2)
+        for expected_num, page in zip([1, 2], body_pages, strict=True):
+            text = "".join("".join(node.itertext()) for node in page.findall("text"))
+            self.assertIn("格式检查示例论文", text)
+            self.assertIn(f"第{expected_num}页", text)
+            self.assertIn("①", text)
+            self.assertNotIn("②", text)
+
+    def test_first_paragraph_is_indented_after_headings(self):
+        body_pages = [
+            page
+            for page, text in zip(self.pages, self.page_texts, strict=True)
+            if "章首段落" in text or "节首段落" in text
+        ]
+        fonts = {font.attrib["id"]: int(font.attrib["size"]) for font in self.document.findall(".//fontspec")}
+        checks = [
+            (body_pages[0], "章首段落", "章续行文本"),
+            (body_pages[1], "节首段落", "节续行文本"),
+            (body_pages[1], "小节段落", "小节续行文本"),
+        ]
+        for page, first, following in checks:
+            with self.subTest(heading=first):
+                nodes = page.findall("text")
+                first_node = next(node for node in nodes if "".join(node.itertext()).startswith(first))
+                following_node = next(node for node in nodes if "".join(node.itertext()).startswith(following))
+                indent = int(first_node.attrib["left"]) - int(following_node.attrib["left"])
+                self.assertAlmostEqual(indent, 2 * fonts[first_node.attrib["font"]], delta=3)
+
+    def test_captions_appendix_and_declarations_render(self):
+        full_text = "".join(self.page_texts)
+        for token in ["图1.1", "表1.1", "附录A", "附录A.1：示例附录", "示例大学学位论文原创性声明和使用授权说明", "学位论文使用生成式人工智能工具声明"]:
+            with self.subTest(token=token):
+                self.assertIn(token, full_text.replace(" ", ""))
+
+
 if __name__ == "__main__":
     unittest.main()

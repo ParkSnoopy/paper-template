@@ -4,6 +4,9 @@
 
 ### Add
 
+- Add `templates/undergrad` as a reusable, unofficial XeLaTeX undergraduate thesis template extracted from a supplied Word reference template, with source artifacts removed after extraction.
+- Add source-grounded A4 geometry (normalizing clipped header separation and abstract indents), strict font checks (`Times New Roman`, `SimSun`, `SimHei`, `FangSong`), neutral cover and logo slots, Roman frontmatter and persistent Arabic body headers/footers, chapter-numbered captions, three-line tables, per-page circled footnotes, manual bibliography with `\upcite`, appendices, and optional removable review/declaration forms.
+- Add `undergrad` compiled-PDF regression fixture and checks covering neutral placeholders, Roman/Arabic pagination, body header persistence, heading indentation, circled footnotes, captions, appendices, and declarations.
 - Add public compiled-PDF regression fixtures and dependency-free checks for citation hit areas, sorted link targets, optional metadata, heading indentation, and per-page footnotes.
 - Add `templates/zhuangzizhexue` as a reusable, unofficial XeLaTeX course-paper template reconstructed from course format requirements and a verified submission.
 - Add source-grounded A4 geometry, title metadata, centered SimHei headings, installed-font checks, repeated course header, page footer, and per-page circled footnotes.

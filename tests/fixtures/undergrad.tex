@@ -1,0 +1,85 @@
+% !TeX program = xelatex
+\documentclass{main}
+
+\university{示例大学}
+\universitylogo{}
+\cntitle{格式检查示例论文}
+\entitle{Example Thesis Format Fixture}
+\aauthor{示例作者}
+\stuid{00000001}
+\faculty{示例院系}
+\major{示例专业}
+\advisor{示例导师}
+\advisortitle{教授}
+\paperdate{二〇二六}{五}
+\aiusedfalse
+
+\begin{document}
+\makepages
+\makereviewform
+
+\frontmatter
+
+\begin{cnabstract}{示例一，示例二}
+中文摘要示例段落，用于检查罗马页码与摘要排版。
+\end{cnabstract}
+
+\begin{enabstract}{Keyword One, Keyword Two}
+English abstract fixture paragraph for frontmatter Roman pagination checks.
+\end{enabstract}
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{引言}
+章首段落用于检查标题后的缩进。\newline
+章续行文本用于比较正文左边界。\footnote{正文第一页脚注。}
+
+\begin{figure}[htbp]
+  \centering
+  \setlength{\unitlength}{1cm}
+  \begin{picture}(6,1.5)
+    \put(0,0){\framebox(6,1.5){示例图占位}}
+  \end{picture}
+  \caption{示例图标题}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{示例表标题}
+  \begin{tabular}{lc}
+    \toprule
+    项目 & 数值 \\
+    \midrule
+    甲 & 1.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\newpage
+\section{二级标题}
+节首段落用于检查二级标题后的缩进。\newline
+节续行文本用于比较正文左边界。\footnote{正文第二页脚注。}
+
+\subsection{三级标题}
+小节段落用于检查三级标题后的缩进。\newline
+小节续行文本用于比较正文左边界。\upcite{ref1}
+
+\begin{thebibliography}{9}
+\bibitem{ref1}
+示例作者：《示例文献》，示例出版社，2026年。
+\end{thebibliography}
+
+\appendix
+\chapter{补充材料}
+\section{示例附录}
+附录正文示例。
+
+\begin{acknowledgments}
+致谢正文示例。
+\end{acknowledgments}
+
+\makeoriginalitydeclaration
+\makeaideclaration
+\end{document}

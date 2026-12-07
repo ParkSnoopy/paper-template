@@ -1,0 +1,134 @@
+% !TeX program = xelatex
+\documentclass{main}
+
+% Replace these values with your thesis metadata.
+\university{XX大学}
+\universitylogo{}
+\cntitle{此处键入中文标题}
+\entitle{English Thesis Title Placeholder}
+\aauthor{姓名}
+\stuid{学号}
+\faculty{院系}
+\major{专业}
+\advisor{导师姓名}
+\advisortitle{职称}
+\paperdate{二〇二六}{五}
+
+% AI usage declaration flags (\aiusedfalse checks the unused option; switch to \aiusedtrue and fill details if used).
+\aiusedfalse
+\aitool{}
+\aiusage{}
+
+\begin{document}
+\makepages
+
+% Optional advisor review form; delete the line below to omit it.
+\makereviewform
+
+\frontmatter
+
+\begin{cnabstract}{关键词1，关键词2，关键词3}
+这是一段中文摘要示例。摘要应简明扼要地说明研究问题、研究方法、主要论证过程与核心结论，避免空泛表述。模板自动设置三号黑体居中的“摘要”标题、小四号宋体正文、首行缩进两字符与规范行距。
+
+关键词列于摘要正文之后，多个关键词之间使用逗号分隔。使用模板时，请将本段文字与关键词替换为论文实际内容。
+\end{cnabstract}
+
+\begin{enabstract}{Keyword 1, Keyword 2, Keyword 3}
+This is an English abstract placeholder demonstrating Times New Roman 12 bp typography, normalized line spacing, and flush-left paragraphs. Replace this text and the keywords below with your actual English abstract before submission.
+\end{enabstract}
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{引言}
+
+这是一段本科毕业论文正文示例，用于展示小四号宋体、Times New Roman 西文、规范行距与段首缩进两字符。引言部分应简要交代选题背景、研究问题、文献脉络、研究方法与全文结构安排。\upcite{example-cn-journal}
+
+正文支持常规括号引用与上标数字引用，并在需要随页注释时提供页内按①②③顺序自动重置编号的脚注功能。\footnote{示例脚注：每页脚注编号从①重新开始。}
+
+\chapter{章节标题示例}
+
+本章用于展示多级标题的自动编号与层级版式。每章标题自动另起一页并居中排印，二级与三级标题按阿拉伯数字依次编号。
+
+\section{二级标题示例}
+
+二级标题使用小标题编号格式（如 2.1）左对齐排印。正文段落保持首行缩进两字符与两端对齐，便于长篇学术论证阅读。\upcite{example-cn-book}
+
+\subsection{三级标题示例}
+
+三级标题在二级标题基础上继续细分（如 2.1.1），默认首行缩进两字符。如需要更细层级，可使用四级标题命令，其字号与正文保持一致。\upcite{example-en-book}
+
+\section{另一二级标题示例}
+
+同一章下多个二级标题自动连续编号。正文引用外文文献或网站资料时，可在文末参考文献列表中按顺序著录，并确保长网址能够正常换行。\upcite{example-en-article}
+
+\chapter{图表示例}
+
+图标题置于图下方，表标题置于表上方，图表序号按章自动编号。下方给出一个纯 LaTeX 占位的示意图与三线表示例，替换时可改为真实图片或数据表。
+
+\begin{figure}[htbp]
+  \centering
+  \setlength{\unitlength}{1cm}
+  \begin{picture}(10,3.2)
+    \put(0,0){\framebox(10,3.2){示意图占位（可替换为 \texttt{\textbackslash includegraphics}）}}
+  \end{picture}
+  \caption{占位示意图示例}
+\end{figure}
+
+表\ref{tab:example} 展示三线表格式，表内文字默认使用五号（10 bp）排版以保持数据紧凑清晰。\footnote{另一页内脚注示例，用于验证不同章节中的脚注展示。}
+
+\begin{table}[htbp]
+  \centering
+  \caption{示例三线表}\label{tab:example}
+  \begin{tabular}{lcccc}
+    \toprule
+    指标 & 组别 A & 组别 B & 组别 C & 组别 D \\
+    \midrule
+    指标一（$H$） & 2.52 & 2.58 & 2.48 & 2.66 \\
+    指标二（$E$） & 0.87 & 0.88 & 0.90 & 0.85 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\chapter{结论}
+
+结论部分概括全文核心发现、学术贡献与研究局限，并可提出后续研究方向。使用本模板时，请删除各章占位文字并填入完整论文内容。
+
+\begin{thebibliography}{99}
+\bibitem{example-cn-journal}
+示例作者：《中文期刊论文示例》，《示例期刊》，2026年第1期。
+
+\bibitem{example-cn-book}
+示例作者：《中文学术专著示例》，示例出版社，2026年。
+
+\bibitem{example-cn-thesis}
+示例作者：《学位论文示例》，示例大学，2026年。
+
+\bibitem{example-cn-web}
+示例作者：《网络文献示例》，\url{https://example.com/reference-example}，2026年5月1日访问。
+
+\bibitem{example-en-book}
+Example, A. (2026). \textit{Example Monograph Title}. Example University Press.
+
+\bibitem{example-en-article}
+Example, B. (2026). Example journal article title. \textit{Example Journal}, 10(2), 1--15.
+\end{thebibliography}
+
+\appendix
+
+\chapter{补充材料}
+
+\section{示例附录条目}
+
+附录用于放置不便列入正文的补充数据、调查问卷或推导过程。附录章节按字母顺序列号，节标题自动格式化为“附录A.1：……”形式。
+
+\begin{acknowledgments}
+此处键入致谢正文。可向指导教师、参与讨论的师友、提供帮助的机构与支持学业的亲友致谢。
+\end{acknowledgments}
+
+% Optional declarations; delete the lines below to omit them.
+\makeoriginalitydeclaration
+\makeaideclaration
+
+\end{document}

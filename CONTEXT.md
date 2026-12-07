@@ -2,14 +2,15 @@
 
 ## Purpose
 
-This repository contains reusable, unofficial XeLaTeX course-paper templates under `templates/`. Each template keeps neutral example content and editable metadata separate from reusable formatting.
+This repository contains reusable, unofficial XeLaTeX academic paper templates under `templates/`. Each template keeps neutral example content and editable metadata separate from reusable formatting.
 
 Current templates:
 
 - `templates/dlmuthesis`: undergraduate humanities course paper derived from the LPPL-licensed DLMU thesis class.
+- `templates/undergrad`: undergraduate thesis reconstructed from a supplied Word reference template. The source `.docx` artifact was removed after extraction; extracted rules and normalizations are documented in the template's README and class.
 - `templates/zhuangzizhexue`: philosophy course paper reconstructed from course format requirements and a verified submission. Source artifacts were removed after extraction; the extracted rules are documented in the template's README and class.
 
-Neither template is an official institution-published LaTeX package.
+None of these templates is an official institution-published LaTeX package.
 
 ## Shared conventions
 
@@ -45,6 +46,18 @@ Additional files:
 
 Content counting includes Chinese Han characters, ASCII English letters, and Unicode punctuation. It excludes whitespace, digits, emoji, comments, math, commands, citation/reference keys, labels, and layout arguments. Visible headings, captions, keywords, URLs, inline verbatim text, and code listings remain content.
 
+## `undergrad`
+
+Formatting was extracted from a supplied Word reference template; source artifacts were removed after extraction. Extracted rules and normalizations:
+
+1. Geometry: A4, `2.5 cm` top/bottom/left (`2.0 cm` margin + `0.5 cm` binding gutter), `2.0 cm` right, `1.0 cm` normalized header separation (from `0.98 cm`), `0.75 cm` footskip; the advisor review form uses `3.0 cm` top, `2.5 cm` bottom, `2.6 cm` left/right.
+2. Fonts: strict installed-font checks for `Times New Roman`, `SimSun`, `SimHei`, and `FangSong` (`STFangsong` fallback name on macOS).
+3. Headers and footers: `empty` on cover, review form, and declarations; uppercase Roman (`9 bp` Times New Roman) without header in frontmatter; centered thesis title (`9 bp` SimSun with `0.5 bp` rule) and `第X页` (`10.5 bp` SimHei) on every body/backmatter page through acknowledgments, fixing broken `titlePg` inheritance.
+4. Body and abstracts: `12 bp` (小四) SimSun + Times New Roman, `20 bp` baseline, `2em` first-line indent (normalizing the source Chinese abstract's `1.77ch` indent), justified. `摘要` and `ABSTRACT` titles use centered `16 bp` bold SimHei.
+5. Headings and TOC: `目　录` (`18 bp` bold SimHei) with 3 levels at `11 bp` and dotted leaders (`0 / 11 bp / 22 bp` indents); chapters (`第X章`, `16 bp` SimHei centered, new page), sections (`2.1`, `16 bp` SimSun + TNR flush-left), subsections (`2.1.1`, `14 bp` SimSun + TNR, `2em` indent), subsubsections (`2.1.1.1`, `12 bp` SimSun + TNR, `2em` indent); appendices use `附录 A` and `附录A.1：`.
+6. Captions, tables, footnotes, bibliography: chapter-numbered captions (`11 bp` centered; `图` below, `表` above), three-line `10 bp` tables, per-page circled footnotes (`9 bp`), manual `thebibliography` with `\upcite` support.
+7. Neutralized optional forms: cover institutional branding uses `\university{XX大学}` and optional `\universitylogo{}`; `\makereviewform`, `\makeoriginalitydeclaration`, and `\makeaideclaration` are included in `main.tex` by default and can be deleted to opt out.
+
 ## `zhuangzizhexue`
 
 Formatting was reconstructed from the course format requirements and a verified submitted paper; source artifacts were removed after extraction. Extracted rules:
@@ -76,13 +89,14 @@ Build from each template directory:
 
 ```sh
 cd templates/dlmuthesis && latexmk main.tex
+cd templates/undergrad && latexmk main.tex
 cd templates/zhuangzizhexue && latexmk main.tex
 ```
 
 A clean build must resolve local classes, inputs, and assets without depending on extracted temporary directories. Font prerequisites must be installed by system name.
 
-Compiled-PDF regression fixtures and checks live in `tests/`; the commands in `tests/README.md` exercise out-of-directory class lookup, real citation destinations, optional metadata, paragraph indentation, and per-page footnote numbering.
+Compiled-PDF regression fixtures and checks live in `tests/`; the commands in `tests/README.md` exercise out-of-directory class lookup, real citation destinations, optional metadata, paragraph indentation, pagination, and per-page footnote numbering.
 
 ## Editing boundaries
 
-Keep content and metadata in each `main.tex`; keep reusable formatting in its `main.cls`. For `dlmuthesis`, preserve separate abstract, references, appendices, counter tools, and upstream license header. For `zhuangzizhexue`, keep the extracted format rules in the class and README since source artifacts were removed.
+Keep content and metadata in each `main.tex`; keep reusable formatting in its `main.cls`. For `dlmuthesis`, preserve separate abstract, references, appendices, counter tools, and upstream license header. For `undergrad` and `zhuangzizhexue`, keep the extracted format rules in the class and README since source artifacts were removed.
