@@ -81,12 +81,15 @@ This is an English abstract placeholder demonstrating Times New Roman 12 bp typo
 \begin{table}[htbp]
   \centering
   \caption{示例三线表}\label{tab:example}
-  \begin{tabular}{lcccc}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lcccccccccccc}
     \toprule
-    指标 & 组别 A & 组别 B & 组别 C & 组别 D \\
+    & \multicolumn{4}{c}{组别一（区间 1）} & \multicolumn{4}{c}{组别二（区间 2）} & \multicolumn{4}{c}{组别三（区间 3）} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+    指标 & Con & Low & Med & High & Con & Low & Med & High & Con & Low & Med & High \\
     \midrule
-    指标一（$H$） & 2.52 & 2.58 & 2.48 & 2.66 \\
-    指标二（$E$） & 0.87 & 0.88 & 0.90 & 0.85 \\
+    $H$ & 2.52 & 2.58 & 2.57 & 2.24 & 2.48 & 2.21 & 2.21 & 2.36 & 2.66 & 2.65 & 2.64 & 2.53 \\
+    $E$ & 0.87 & 0.88 & 0.93 & 0.85 & 0.90 & 0.86 & 0.86 & 0.85 & 0.90 & 0.90 & 0.85 & 0.88 \\
     \bottomrule
   \end{tabular}
 \end{table}

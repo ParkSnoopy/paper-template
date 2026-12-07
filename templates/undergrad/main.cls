@@ -235,7 +235,7 @@
       name = {附录,：},
       number = \thesection,
       aftername = {},
-      indent = 2em
+      indent = 0bp
     }
   }%
 }
@@ -354,7 +354,7 @@
   {\undergradsong\fontsize{12bp}{18bp}\selectfont
   \setlength{\arrayrulewidth}{0.5pt}%
   \renewcommand{\arraystretch}{1.45}%
-  \noindent\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr3.95cm-2\tabcolsep\relax}|>{\centering\arraybackslash}m{\dimexpr3.75cm-2\tabcolsep\relax}|>{\centering\arraybackslash}m{\dimexpr2.5cm-2\tabcolsep\relax}|>{\centering\arraybackslash}m{\dimexpr5.5cm-2\tabcolsep\relax}|}
+  \noindent\begin{tabular}{|>{\raggedright\arraybackslash}m{\dimexpr3.95cm-2\tabcolsep\relax}|>{\centering\arraybackslash}m{\dimexpr3.75cm-2\tabcolsep\relax}|>{\centering\arraybackslash}m{\dimexpr2.5cm-2\tabcolsep\relax}|>{\centering\arraybackslash}m{\dimexpr5.5cm-2\tabcolsep\relax}|}
     \hline
     学生姓名 & \undergradauthor & 学号 & \undergradstuid \\
     \hline
@@ -362,10 +362,10 @@
     \hline
     指导教师 & \undergradadvisor & 职称 & \undergradadvisortitle \\
     \hline
-    \multicolumn{1}{|>{\raggedright\arraybackslash}m{\dimexpr3.95cm-2\tabcolsep\relax}|}{毕业论文题目} &
+    毕业论文题目 &
     \multicolumn{3}{>{\centering\arraybackslash}m{\dimexpr11.75cm-2\tabcolsep\relax}|}{\undergradcntitle} \\
     \hline
-    \multicolumn{1}{|>{\raggedright\arraybackslash}m{\dimexpr3.95cm-2\tabcolsep\relax}|}{导师是否同意参加毕业论文答辩} &
+    导师是否同意参加毕业论文答辩 &
      &
     建议成绩（可选填） &
      \\

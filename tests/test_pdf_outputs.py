@@ -190,6 +190,36 @@ class UndergradLayoutTests(PdfOutputTests):
             with self.subTest(token=token):
                 self.assertIn(token, full_text.replace(" ", ""))
 
+    def test_review_form_left_column_and_appendix_section_align(self):
+        review_nodes = self.pages[1].findall("text")
+        labels = ["学生姓名", "院系", "指导教师", "毕业论文题目", "导师是否同意参加"]
+        lefts = [
+            int(next(node for node in review_nodes if "".join(node.itertext()).startswith(label)).attrib["left"])
+            for label in labels
+        ]
+        for label, left in zip(labels, lefts, strict=True):
+            with self.subTest(label=label):
+                self.assertAlmostEqual(left, lefts[0], delta=2)
+
+        body_nodes = next(
+            page.findall("text")
+            for page, text in zip(self.pages, self.page_texts, strict=True)
+            if "节续行文本" in text
+        )
+        margin_left = int(next(node for node in body_nodes if "".join(node.itertext()).startswith("节续行文本")).attrib["left"])
+        appendix_nodes = next(
+            page.findall("text")
+            for page, text in zip(self.pages, self.page_texts, strict=True)
+            if "附录正文示例" in text
+        )
+        a1_top = int(next(node for node in appendix_nodes if "A.1" in "".join(node.itertext())).attrib["top"])
+        appendix_sec_left = min(
+            int(node.attrib["left"])
+            for node in appendix_nodes
+            if abs(int(node.attrib["top"]) - a1_top) <= 5
+        )
+        self.assertAlmostEqual(appendix_sec_left, margin_left, delta=2)
+
 
 if __name__ == "__main__":
     unittest.main()
